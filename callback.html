@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Tesla 授權完成</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:2rem;line-height:1.6;color:#111}
+code{display:block;word-break:break-all;background:#f2f2f2;padding:1rem;border-radius:8px;margin:1rem 0}
+button{font-size:1rem;padding:.7rem 1.2rem;border-radius:8px;border:0;background:#111;color:#fff;cursor:pointer}
+.warn{color:#b00020;font-weight:600}
+</style>
+</head>
+<body>
+<h1>Tesla 授權完成</h1>
+<p>下面係一次性授權碼，只可以用一次，好快過期。</p>
+<p class="warn">唔好影相、唔好貼俾任何人，包括 Muse。只貼入你自己部電腦嘅 PowerShell。</p>
+<code id="code">讀取中…</code>
+<button id="copy" type="button">複製授權碼</button>
+<p id="msg"></p>
+<script>
+(function(){
+  var params=new URLSearchParams(window.location.search);
+  var code=params.get('code');
+  var err=params.get('error');
+  var el=document.getElementById('code');
+  if(code){el.textContent=code;}
+  else if(err){el.textContent='授權失敗：'+err;}
+  else{el.textContent='網址入面冇授權碼。';}
+  document.getElementById('copy').addEventListener('click',function(){
+    if(!code){return;}
+    navigator.clipboard.writeText(code).then(function(){
+      document.getElementById('msg').textContent='已複製。而家返去 PowerShell 貼上。';
+    });
+  });
+})();
+</script>
+</body>
+</html>
